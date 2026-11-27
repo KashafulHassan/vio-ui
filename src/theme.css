@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* class-based dark mode (replaces darkMode: 'class' from v3) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --mint-light: #C6F0E4;
+  --mint: #A7E8D7;
+  --plum: #64165D;
+  --wine: #8A176E;
+  --ink: #171317;
+  --bg: var(--mint-light);
+  --surface: #ffffff;
+  --text: var(--plum);
+}
+
+.dark {
+  --bg: var(--ink);
+  --surface: #241d24;
+  --text: var(--mint);
+}
+
+/* registers the 5 named colors as Tailwind utilities
+   → bg-mint, text-plum, border-wine, etc. now work */
+@theme {
+  --color-mint-light: #C6F0E4;
+  --color-mint: #A7E8D7;
+  --color-plum: #64165D;
+  --color-wine: #8A176E;
+  --color-ink: #171317;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+}
+
+@theme inline {
+  --color-fg: var(--text);
+  --color-surface: var(--surface);
+  --color-bg: var(--bg);
+}
